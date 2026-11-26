@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ownband"
+version = "0.1.0"
+description = "Local-first recovery, sleep and heart-rate analysis for data you pull from your own wearable over Bluetooth."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "SofiaLabs" }]
+requires-python = ">=3.11"
+keywords = ["hrv", "sleep", "recovery", "wearable", "bluetooth", "local-first", "quantified-self"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: End Users/Desktop",
+  "Intended Audience :: Science/Research",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = ["numpy>=1.26", "bleak>=0.22"]
+
+[project.optional-dependencies]
+coach = ["anthropic>=0.75"]
+train = ["scipy>=1.11", "scikit-learn>=1.4", "joblib>=1.3"]
+dev = ["pytest>=8", "ruff>=0.6", "scipy>=1.11"]
+
+[project.scripts]
+ownband = "ownband.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/jakubkornafel/ownband"
+Issues = "https://github.com/jakubkornafel/ownband/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ownband"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/ownband/coach/system_prompt.md" = "ownband/coach/system_prompt.md"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

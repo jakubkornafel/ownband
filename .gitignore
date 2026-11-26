@@ -1,0 +1,23 @@
+# personal data and secrets: never commit
+data/
+raw/
+models/
+.env
+*.env
+!.env.example
+*.jsonl
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# tooling
+.playwright-mcp/
+node_modules/
+.DS_Store

@@ -1,0 +1,25 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Please do not attach raw recordings, exports or screenshots of your real health data.**
+        Reproduce with the synthetic sample (`make sample`) when you can.
+  - type: textarea
+    id: what
+    attributes: {label: What happened?, description: What did you expect instead?}
+    validations: {required: true}
+  - type: textarea
+    id: steps
+    attributes: {label: Steps to reproduce}
+  - type: input
+    id: version
+    attributes: {label: OwnBand version or commit}
+  - type: input
+    id: env
+    attributes: {label: Environment, placeholder: "e.g. Fedora 44, Python 3.12, BlueZ 5.79, band firmware x.y"}
+  - type: textarea
+    id: logs
+    attributes: {label: Logs, description: "Remove anything personal before pasting.", render: text}

@@ -1,0 +1,18 @@
+# systemd user unit for `ownband serve`. deploy/deploy.sh installs it to ~/.config/systemd/user/.
+# @APP@ and @DATA@ are replaced at install time.
+[Unit]
+Description=OwnBand (dashboard, data and Coach API on 127.0.0.1)
+After=network-online.target
+
+[Service]
+WorkingDirectory=@APP@
+Environment=OWNBAND_EXPORT_DIR=@DATA@/export
+Environment=OWNBAND_METHODOLOGY_FILE=@APP@/docs/methodology.md
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin
+ExecStart=@APP@/.venv/bin/ownband serve
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target
