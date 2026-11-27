@@ -27,7 +27,8 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     if a.cmd == "sync":
         from .ble import sync
-        return asyncio.run(sync.run(a.seconds)) or 0
+        asyncio.run(sync.run(a.seconds))
+        return 0
     if a.cmd == "live":
         from .ble import live
         return asyncio.run(live.run(a.seconds)) or 0
